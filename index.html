@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rashed.btc — Web3 & Blockchain Researcher</title>
+<link rel="icon" href="pfp.jpg"><meta property="og:image" content="pfp.jpg"><meta name="description" content="Rashed.btc (@0x0rashed). Web3 & Blockchain Researcher. Regional Mod/Helper @utexocom / @RetiumChain. DM for Collabs.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--ink:#23263d;--muted:#6b6f8c;--soft:#8a8fb0;
+--blue:#5b8cff;--sky:#7cc7ff;--lav:#a78bfa;--lilac:#c4b5fd;--pink:#f9a8d4;--mint:#6ee7c8;--peach:#fcd9b8;
+--glass:rgba(255,255,255,.52);--glass2:rgba(255,255,255,.68);--glass3:rgba(255,255,255,.38);
+--line:rgba(255,255,255,.75);--line2:rgba(140,150,210,.18);
+--shadow:0 24px 60px rgba(120,130,200,.18),0 4px 18px rgba(120,130,200,.10);
+--inset:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.55);
+--radius:30px;
+}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);overflow-x:hidden;line-height:1.55;background:#f4f1ea}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--lilac);color:#fff}
+
+/* soft pastel ground */
+.ground{position:fixed;inset:0;z-index:-2;background:
+ radial-gradient(900px 620px at 88% -8%,rgba(124,199,255,.55),transparent 62%),
+ radial-gradient(820px 600px at -12% 22%,rgba(196,181,253,.60),transparent 62%),
+ radial-gradient(760px 640px at 52% 108%,rgba(249,168,212,.42),transparent 62%),
+ radial-gradient(560px 460px at 96% 72%,rgba(110,231,200,.34),transparent 60%),
+ linear-gradient(165deg,#fdf6ec 0%,#eef2ff 38%,#e8f4ff 68%,#f7eefc 100%)}
+.blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+.blob.b1{width:460px;height:460px;left:-140px;top:12%;background:#bcd6ff}
+.blob.b2{width:420px;height:420px;right:-120px;top:38%;background:#e3d0ff}
+.blob.b3{width:380px;height:380px;left:34%;bottom:-180px;background:#ffd9ec}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* liquid / frost glass primitive */
+.glass{position:relative;background:linear-gradient(155deg,var(--glass2),var(--glass) 46%,var(--glass3));
+ border:1px solid var(--line);box-shadow:var(--shadow),var(--inset);
+ backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(115deg,rgba(255,255,255,.75),rgba(255,255,255,.08) 34%,transparent 52%,rgba(255,255,255,.28) 88%,transparent);
+ opacity:.65}
+.glass::after{content:"";position:absolute;left:8%;right:8%;top:1px;height:38%;border-radius:999px;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,255,255,.55),transparent);filter:blur(6px);opacity:.7}
+.glass>*{position:relative;z-index:1}
+
+/* top bar */
+.topbar{position:sticky;top:14px;z-index:50;margin-top:14px}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:22px}
+.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;display:block;box-shadow:inset 0 -2px 4px rgba(0,0,0,.14),inset 0 2px 3px rgba(255,255,255,.8)}
+.dots i:nth-child(1){background:#fda4af}.dots i:nth-child(2){background:#fcd34d}.dots i:nth-child(3){background:#6ee7b7}
+.brand{font-weight:850;letter-spacing:-.02em}.brand span{color:var(--blue)}
+.nav{margin-left:auto;display:flex;gap:4px}
+.nav a{padding:8px 14px;border-radius:999px;color:var(--muted);font-size:14px;font-weight:650;transition:.2s}
+.nav a:hover{background:rgba(255,255,255,.75);color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(120,130,200,.16)}
+.clock{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;padding-left:12px;border-left:1px solid var(--line2)}
+
+/* hero */
+.hero{padding:56px 0 26px}
+.window{border-radius:38px;overflow:hidden}
+.window-bar{display:flex;align-items:center;gap:12px;padding:15px 22px;border-bottom:1px solid rgba(255,255,255,.65);color:var(--soft);font-size:13px;background:rgba(255,255,255,.28)}
+.window-bar .path{font-family:ui-monospace,Menlo,Consolas,monospace}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:38px;padding:54px;align-items:center}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;padding:8px 15px;border-radius:999px;background:rgba(255,255,255,.66);border:1px solid var(--line);box-shadow:var(--inset),0 8px 22px rgba(120,130,200,.14);color:#4f6fd8;font-size:13px;font-weight:750;backdrop-filter:blur(14px)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 5px rgba(52,211,153,.20)}
+h1{font-size:clamp(54px,8.5vw,106px);line-height:.95;letter-spacing:-.045em;margin:24px 0 8px;font-weight:900}
+h1 .grad{background:linear-gradient(92deg,#4f7cff,#8b7cf6 52%,#e879c6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.handle{font-size:clamp(18px,2.6vw,26px);color:var(--muted);font-weight:700}
+.lede{margin-top:20px;font-size:clamp(17px,2vw,21px);color:#454a68;max-width:34em}
+.roles{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.58);box-shadow:var(--inset),0 8px 20px rgba(120,130,200,.12);font-size:14px;font-weight:700;backdrop-filter:blur(14px) saturate(1.6)}
+.pill b{color:#4f6fd8}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 23px;border-radius:18px;font-weight:800;font-size:15px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.45));box-shadow:var(--inset),0 14px 30px rgba(120,130,200,.18);backdrop-filter:blur(16px) saturate(1.7);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--inset),0 20px 38px rgba(120,130,200,.24)}
+.btn.primary{color:#fff;border-color:rgba(255,255,255,.65);background:linear-gradient(120deg,#6ea8ff,#8b7cf6 58%,#d98ae8);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -10px 20px rgba(90,70,200,.22),0 18px 38px rgba(130,120,240,.38)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+
+/* avatar card */
+.avatar-card{border-radius:34px;padding:28px;text-align:center;overflow:hidden}
+.avatar{width:188px;height:188px;margin:8px auto 18px;border-radius:50%;display:grid;place-items:center;font-size:74px;font-weight:900;letter-spacing:-.04em;color:#fff;
+ background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.95),rgba(255,255,255,.15) 34%,transparent 55%),linear-gradient(150deg,#8fd0ff,#7d9bff 48%,#b18cff);
+ border:5px solid rgba(255,255,255,.9);box-shadow:0 26px 54px rgba(120,140,240,.34),inset 0 -20px 36px rgba(90,80,200,.25),inset 0 14px 28px rgba(255,255,255,.55)}
+.avatar-card h2{font-size:26px;letter-spacing:-.02em}
+.avatar-card p{color:var(--muted);font-size:14px;margin-top:5px}
+.mini-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.mini{border:1px solid var(--line);border-radius:18px;padding:13px;background:rgba(255,255,255,.55);box-shadow:var(--inset);backdrop-filter:blur(12px)}
+.mini b{display:block;font-size:15px}.mini span{font-size:12px;color:var(--muted)}
+
+/* sections */
+section{padding:52px 0 8px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.sec-head h2{font-size:clamp(34px,5vw,56px);letter-spacing:-.04em;line-height:1.02}
+.sec-head p{color:var(--muted);max-width:30em}
+.kicker{color:#6a7fe0;font-weight:850;letter-spacing:.15em;text-transform:uppercase;font-size:12px;margin-bottom:10px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{border-radius:var(--radius);padding:27px;min-height:192px;display:flex;flex-direction:column;transition:transform .25s}
+.tile:hover{transform:translateY(-5px)}
+.tile.big{grid-column:span 2}
+.tile.wide{grid-column:span 2}
+.tile.tint-blue{background:linear-gradient(155deg,rgba(214,233,255,.78),rgba(255,255,255,.42) 55%,rgba(226,218,255,.55))}
+.tile.tint-mint{background:linear-gradient(155deg,rgba(209,250,232,.78),rgba(255,255,255,.42) 58%,rgba(214,233,255,.5))}
+.tile.tint-lav{background:linear-gradient(155deg,rgba(237,226,255,.82),rgba(255,255,255,.42) 58%,rgba(255,227,243,.55))}
+.tile.tint-peach{background:linear-gradient(155deg,rgba(255,238,214,.85),rgba(255,255,255,.44) 58%,rgba(255,227,243,.5))}
+.icon{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#fff;margin-bottom:18px;
+ background:linear-gradient(150deg,rgba(255,255,255,.55),transparent 55%),linear-gradient(150deg,#7cc7ff,#8b7cf6);
+ border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -8px 16px rgba(90,70,200,.22),0 14px 28px rgba(130,130,240,.32)}
+.icon.mint{background:linear-gradient(150deg,rgba(255,255,255,.55),transparent 55%),linear-gradient(150deg,#5eead4,#34b8a6)}
+.icon.lav{background:linear-gradient(150deg,rgba(255,255,255,.55),transparent 55%),linear-gradient(150deg,#c4b5fd,#9d7bf0)}
+.icon.peach{background:linear-gradient(150deg,rgba(255,255,255,.55),transparent 55%),linear-gradient(150deg,#fcd9b8,#f2a97e)}
+.tile h3{font-size:23px;letter-spacing:-.02em;margin-bottom:8px}
+.tile.big h3{font-size:34px}
+.tile p{color:var(--muted);font-size:15px}
+.tile .go{margin-top:auto;padding-top:18px;font-weight:850;color:#4f6fd8;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{font-size:12px;font-weight:750;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.68);border:1px solid var(--line);box-shadow:inset 0 1px 0 #fff;color:#4c5275}
+
+/* orbit */
+.orbit-box{border-radius:38px;padding:46px 28px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;overflow:hidden}
+.orbit-stage{position:relative;width:min(430px,86vw);aspect-ratio:1;margin:0 auto}
+.ring{position:absolute;inset:6%;border:1.5px dashed rgba(130,145,220,.45);border-radius:50%}
+.ring.r2{inset:22%;border-style:solid;border-color:rgba(130,145,220,.20);background:radial-gradient(circle,rgba(255,255,255,.45),transparent 68%)}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:130px;height:130px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;font-size:21px;line-height:1.12;color:#fff;z-index:3;
+ background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.95),rgba(255,255,255,.12) 36%,transparent 56%),linear-gradient(150deg,#8fd0ff,#7d9bff 52%,#b18cff);
+ border:4px solid rgba(255,255,255,.92);box-shadow:0 24px 52px rgba(120,140,240,.36),inset 0 -16px 30px rgba(90,80,200,.24),inset 0 12px 24px rgba(255,255,255,.55)}
+.planet{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border-radius:50%;display:grid;place-items:center;text-align:center;padding:12px;font-weight:900;font-size:16px;line-height:1.15;color:#fff;z-index:2;
+ border:3px solid rgba(255,255,255,.92);backdrop-filter:blur(10px) saturate(1.6)}
+.planet small{display:block;font-size:11px;font-weight:700;opacity:.92;margin-top:4px}
+.planet.utexo{background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.9),rgba(255,255,255,.1) 38%,transparent 58%),linear-gradient(150deg,#7fe8c9,#2fbfa0 62%,#1d9a86);box-shadow:0 20px 44px rgba(45,190,160,.34),inset 0 -14px 26px rgba(10,110,90,.24),inset 0 12px 22px rgba(255,255,255,.55);animation:orbit 26s linear infinite}
+.planet.retium{background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.9),rgba(255,255,255,.1) 38%,transparent 58%),linear-gradient(150deg,#ffd9a8,#f2a65e 62%,#e07f45);box-shadow:0 20px 44px rgba(240,165,95,.36),inset 0 -14px 26px rgba(160,90,30,.24),inset 0 12px 22px rgba(255,255,255,.55);animation:orbit 26s linear infinite;animation-delay:-13s}
+.orbit-stage:hover .planet{animation-play-state:paused}
+@keyframes orbit{from{transform:rotate(0deg) translateX(min(188px,37vw)) rotate(0deg)}to{transform:rotate(360deg) translateX(min(188px,37vw)) rotate(-360deg)}}
+.orbit-copy h3{font-size:32px;letter-spacing:-.03em;margin-bottom:12px}
+.orbit-copy p{color:var(--muted);margin-bottom:8px}
+.role-card{border-radius:22px;padding:17px 20px;margin-top:12px;display:flex;gap:14px;align-items:center}
+.role-card .icon{margin:0;width:47px;height:47px;border-radius:15px;font-size:20px;flex:none}
+.role-card b{display:block}.role-card span{color:var(--muted);font-size:14px}
+.role-card a{margin-left:auto;font-weight:850;color:#4f6fd8;white-space:nowrap}
+
+/* about + contact */
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.panel{border-radius:var(--radius);padding:31px}
+.panel h3{font-size:26px;letter-spacing:-.02em;margin-bottom:12px}
+.panel p{color:#454a68;margin-bottom:12px}
+.panel p:last-child{margin-bottom:0}
+.fact{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line2);font-size:15px}
+.fact:last-child{border-bottom:0}
+.fact span{color:var(--muted)}.fact b{text-align:right}
+.contact{margin:52px 0 128px;border-radius:38px;padding:54px;text-align:center;overflow:hidden;
+ background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.40) 50%,rgba(237,226,255,.55))}
+.contact h2{font-size:clamp(38px,6vw,68px);letter-spacing:-.04em;line-height:1}
+.contact p{color:var(--muted);margin:16px auto 28px;max-width:34em}
+.contact .cta{justify-content:center;margin-top:0}
+footer{color:var(--soft);font-size:13px;text-align:center;padding:0 0 118px}
+
+/* dock */
+.dock{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;gap:8px;padding:10px;border-radius:26px}
+.dock a{width:53px;height:53px;border-radius:17px;display:grid;place-items:center;font-size:21px;font-weight:900;color:#4c5275;
+ background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.48));border:1px solid rgba(255,255,255,.9);
+ box-shadow:inset 0 1px 0 #fff,inset 0 -6px 12px rgba(140,150,220,.16),0 10px 22px rgba(120,130,200,.18);transition:transform .2s}
+.dock a:hover{transform:translateY(-8px) scale(1.09)}
+.dock a.blue{color:#fff;background:linear-gradient(155deg,rgba(255,255,255,.5),transparent 55%),linear-gradient(155deg,#7cc7ff,#4f7cff)}
+.dock a.violet{color:#fff;background:linear-gradient(155deg,rgba(255,255,255,.5),transparent 55%),linear-gradient(155deg,#c4b5fd,#8b7cf6)}
+.dock a.pink{color:#fff;background:linear-gradient(155deg,rgba(255,255,255,.5),transparent 55%),linear-gradient(155deg,#f9a8d4,#e879c6)}
+.dock a svg{width:24px;height:24px;fill:currentColor}
+
+.reveal{opacity:1;transform:none}
+.reveal.in{opacity:1;transform:none}
+
+/* dark liquid glass, colors from pfp: cosmic purple/blue, shirt blue */
+:root{--ink:#f4f5ff;--muted:#b9bde3;--soft:#8f94c4;--blue:#6ea8ff;--sky:#7cc7ff;--lav:#a78bfa;--lilac:#c4b5fd;
+--glass:rgba(24,26,58,.55);--glass2:rgba(38,40,84,.62);--glass3:rgba(16,18,44,.48);
+--line:rgba(255,255,255,.18);--line2:rgba(180,190,255,.16);
+--shadow:0 28px 70px rgba(2,3,18,.55),0 6px 22px rgba(30,30,90,.35);
+--inset:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.06),inset 1px 0 0 rgba(255,255,255,.12)}
+body{background:#07081c;color:var(--ink)}
+.ground{background:
+ radial-gradient(950px 640px at 88% -10%,rgba(79,124,255,.42),transparent 62%),
+ radial-gradient(860px 620px at -12% 20%,rgba(139,92,246,.46),transparent 62%),
+ radial-gradient(780px 660px at 54% 110%,rgba(217,70,239,.26),transparent 62%),
+ radial-gradient(560px 460px at 98% 74%,rgba(56,189,248,.24),transparent 60%),
+ linear-gradient(165deg,#0a0b26 0%,#121239 42%,#0b1233 72%,#160f36 100%)}
+.blob{opacity:.5;filter:blur(80px)}
+.blob.b1{background:#3b4fd8}.blob.b2{background:#7c3aed}.blob.b3{background:#1d6fd1}
+.glass::before{background:linear-gradient(115deg,rgba(255,255,255,.20),rgba(255,255,255,.03) 34%,transparent 52%,rgba(167,139,250,.14) 88%,transparent);opacity:.8}
+.glass::after{background:linear-gradient(180deg,rgba(255,255,255,.18),transparent);opacity:.55}
+.nav a:hover{background:rgba(255,255,255,.10);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.window-bar{border-bottom-color:rgba(255,255,255,.12);background:rgba(10,12,36,.35)}
+.eyebrow{background:rgba(255,255,255,.08);color:#a9c6ff;box-shadow:var(--inset)}
+.lede,.panel p{color:#c9cdea}
+.pill{background:rgba(255,255,255,.07)} .pill b{color:#8fc1ff}
+.btn{color:#eef1ff;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05))}
+.btn.primary{background:linear-gradient(120deg,#3b82f6,#8b5cf6 58%,#c026d3);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 18px 42px rgba(99,80,255,.45)}
+img.avatar{object-fit:cover;padding:0;background:none;border:5px solid rgba(255,255,255,.28);box-shadow:0 30px 60px rgba(20,20,90,.6),0 0 0 10px rgba(124,92,246,.14),0 0 70px rgba(96,120,255,.35)}
+.mini{background:rgba(255,255,255,.06)}
+.kicker{color:#a5b4fc}
+.tile.tint-blue{background:linear-gradient(155deg,rgba(59,130,246,.34),rgba(24,26,58,.5) 58%,rgba(124,92,246,.30))}
+.tile.tint-mint{background:linear-gradient(155deg,rgba(45,212,191,.28),rgba(24,26,58,.5) 58%,rgba(59,130,246,.26))}
+.tile.tint-lav{background:linear-gradient(155deg,rgba(167,139,250,.36),rgba(24,26,58,.5) 58%,rgba(217,70,239,.22))}
+.tile.tint-peach{background:linear-gradient(155deg,rgba(251,191,36,.26),rgba(24,26,58,.5) 58%,rgba(244,114,182,.20))}
+.tile .go,.role-card a{color:#8fc1ff}
+.tags span{background:rgba(255,255,255,.08);color:#d6daff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.ring{border-color:rgba(165,180,252,.4)} .ring.r2{border-color:rgba(165,180,252,.18);background:radial-gradient(circle,rgba(124,92,246,.22),transparent 68%)}
+.center{overflow:hidden;padding:0;border-color:rgba(255,255,255,.35);box-shadow:0 26px 56px rgba(20,20,90,.65),0 0 60px rgba(124,92,246,.4)}
+.center img{width:100%;height:100%;object-fit:cover;display:block}
+.planet{border-color:rgba(255,255,255,.35)}
+.contact{background:linear-gradient(155deg,rgba(59,60,130,.55),rgba(20,22,54,.55) 52%,rgba(88,40,140,.42))}
+.dock a{color:#dfe4ff;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 26px rgba(2,3,18,.5)}
+
+@media(prefers-reduced-motion:reduce){.planet{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;padding:38px 27px}
+ .bento{grid-template-columns:1fr 1fr}.tile.big{grid-column:span 2}
+ .orbit-box,.about-grid{grid-template-columns:1fr}
+ .nav a{padding:8px 10px}.clock{display:none}
+ .contact{padding:40px 25px}
+}
+@media(max-width:560px){
+ .wrap{width:94vw}.hero{padding-top:32px}
+ .bento{grid-template-columns:1fr}.tile.big,.tile.wide{grid-column:span 1;grid-row:auto}
+ .sec-head{display:block}.sec-head p{margin-top:10px}
+ .brand{display:none}.nav{margin-left:0}.topbar-in{justify-content:space-between}
+ .avatar{width:158px;height:158px;font-size:62px}
+ .planet{width:105px;height:105px;margin:-52.5px;font-size:14px}
+ .center{width:110px;height:110px;font-size:18px}
+ .dock a{width:46px;height:46px;border-radius:15px}
+ .panel{padding:25px}.orbit-box{padding:34px 20px}
+}
+</style>
+</head>
+<body>
+<div class="ground"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<div class="wrap">
+  <header class="topbar"><div class="topbar-in glass">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <a class="brand" href="#top">Rashed<span>.btc</span></a>
+    <nav class="nav">
+      <a href="#work">Work</a><a href="#orbit">Orbit</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="clock" id="clock">--:--</div>
+  </div></header>
+
+  <main id="top">
+  <div class="hero"><div class="window glass">
+    <div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span class="path">~/rashed/home</span></div>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><i></i> DM for Collabs</span>
+        <h1>Rashed<span class="grad">.btc</span></h1>
+        <div class="handle">@0x0rashed</div>
+        <p class="lede">Web3 &amp; Blockchain Researcher. I research, test and explain new tech, and help communities grow in public.</p>
+        <div class="roles">
+          <span class="pill">Regional Mod/Helper <b>@utexocom</b></span>
+          <span class="pill">Regional Mod/Helper <b>@RetiumChain</b></span>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="https://t.me/Oxrashed" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn" href="https://x.com/0x0rashed" target="_blank" rel="noopener">Follow on X</a>
+          <a class="btn" href="https://github.com/0x0rashed" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="avatar-card glass">
+        <img class="avatar" src="pfp.jpg" alt="Rashed.btc profile picture">
+        <h2>Rashed.btc</h2>
+        <p>Web3 &amp; Blockchain Researcher</p>
+        <div class="mini-row">
+          <div class="mini"><b>Utexo</b><span>Regional Mod/Helper</span></div>
+          <div class="mini"><b>Retium</b><span>Regional Mod/Helper</span></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <section id="work" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker">What I do</div><h2>Research. Help.<br>Grow communities.</h2></div>
+      <p>Focused on Web3 and blockchain: researching new tech, supporting regional communities, and open to collabs.</p>
+    </div>
+    <div class="bento">
+      <article class="tile big glass tint-blue">
+        <div class="icon">◈</div>
+        <h3>Web3 &amp; Blockchain Research</h3>
+        <p>Researching new protocols, products and ideas, then breaking them down in simple words so the community can actually use them.</p>
+        <div class="tags"><span>Web3</span><span>Blockchain</span><span>Research</span><span>Bitcoin</span></div>
+        <a class="go" href="https://x.com/0x0rashed" target="_blank" rel="noopener">See it on X →</a>
+      </article>
+      <article class="tile glass tint-mint">
+        <div class="icon mint">U</div><h3>Utexo</h3>
+        <p>Regional Mod/Helper at @utexocom, helping the community with questions and updates.</p>
+        <a class="go" href="https://x.com/utexocom" target="_blank" rel="noopener">@utexocom →</a>
+      </article>
+      <article class="tile glass tint-peach">
+        <div class="icon peach">R</div><h3>Retium</h3>
+        <p>Regional Mod/Helper at @RetiumChain, supporting the regional community.</p>
+        <a class="go" href="https://x.com/RetiumChain" target="_blank" rel="noopener">@RetiumChain →</a>
+      </article>
+      <article class="tile wide glass tint-lav">
+        <div class="icon lav">✦</div><h3>Community &amp; Collabs</h3>
+        <p>Helping regional communities stay active, informed and welcoming. Open to collabs, just send a DM.</p>
+        <a class="go" href="https://t.me/Oxrashed" target="_blank" rel="noopener">DM for Collabs →</a>
+      </article>
+      <article class="tile wide glass">
+        <div class="icon">⌘</div><h3>GitHub</h3>
+        <p>Code and experiments live on GitHub as 0x0rashed.</p>
+        <a class="go" href="https://github.com/0x0rashed" target="_blank" rel="noopener">github.com/0x0rashed →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="orbit" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker">Web3 Orbit</div><h2>My orbit</h2></div>
+      <p>The projects I work with as Regional Mod/Helper.</p>
+    </div>
+    <div class="orbit-box glass">
+      <div class="orbit-stage" aria-label="Utexo and Retium orbit">
+        <div class="ring"></div><div class="ring r2"></div>
+        <a class="planet utexo" href="https://x.com/utexocom" target="_blank" rel="noopener">Utexo<small>@utexocom</small></a>
+        <a class="planet retium" href="https://x.com/RetiumChain" target="_blank" rel="noopener">Retium<small>@RetiumChain</small></a>
+        <div class="center"><img src="pfp.jpg" alt="Rashed.btc"></div>
+      </div>
+      <div class="orbit-copy">
+        <h3>Two communities, one mission</h3>
+        <p>Help people understand new tech, keep regional communities active, and make Web3 easier to join.</p>
+        <div class="role-card glass"><div class="icon mint">U</div><div><b>Utexo</b><span>Regional Mod/Helper</span></div><a href="https://x.com/utexocom" target="_blank" rel="noopener">X →</a></div>
+        <div class="role-card glass"><div class="icon peach">R</div><div><b>Retium</b><span>Regional Mod/Helper</span></div><a href="https://x.com/RetiumChain" target="_blank" rel="noopener">X →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker">About</div><h2>About Rashed</h2></div>
+    </div>
+    <div class="about-grid">
+      <div class="panel glass">
+        <h3>Web3 &amp; Blockchain Researcher</h3>
+        <p>I am Rashed.btc, known online as @0x0rashed. I research Web3 and blockchain tech and share what I learn in public.</p>
+        <p>As Regional Mod/Helper for Utexo and Retium, I help my regional community with updates, questions and events.</p>
+        <p>For collabs, my DMs are open.</p>
+      </div>
+      <div class="panel glass">
+        <div class="fact"><span>Name</span><b>Rashed.btc</b></div>
+        <div class="fact"><span>X</span><b>@0x0rashed</b></div>
+        <div class="fact"><span>Role</span><b>Web3 &amp; Blockchain Researcher</b></div>
+        <div class="fact"><span>Utexo</span><b>Regional Mod/Helper</b></div>
+        <div class="fact"><span>Retium</span><b>Regional Mod/Helper</b></div>
+        <div class="fact"><span>Telegram</span><b>t.me/Oxrashed</b></div>
+        <div class="fact"><span>GitHub</span><b>0x0rashed</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal" style="padding-bottom:0">
+    <div class="contact glass">
+      <div class="kicker">Contact</div>
+      <h2>DM for Collabs</h2>
+      <p>Want to work together, or need help in the Utexo or Retium regional community? Reach me here.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://t.me/Oxrashed" target="_blank" rel="noopener">Telegram · t.me/Oxrashed</a>
+        <a class="btn" href="https://x.com/0x0rashed" target="_blank" rel="noopener">X · @0x0rashed</a>
+        <a class="btn" href="https://github.com/0x0rashed" target="_blank" rel="noopener">GitHub · 0x0rashed</a>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer>Rashed.btc · @0x0rashed · Web3 &amp; Blockchain Researcher</footer>
+</div>
+
+<nav class="dock glass" aria-label="Dock">
+  <a href="#top" title="Home">⌂</a>
+  <a href="#work" class="blue" title="Work">◈</a>
+  <a href="#orbit" class="violet" title="Orbit">◎</a>
+  <a href="https://x.com/0x0rashed" target="_blank" rel="noopener" title="X @0x0rashed"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L1 2h6.5l4.4 5.9L18.9 2zm-1.1 18h1.7L7.6 3.9H5.8L17.8 20z"/></svg></a>
+  <a href="https://t.me/Oxrashed" target="_blank" rel="noopener" class="blue" title="Telegram"><svg viewBox="0 0 24 24"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.2 3.1 11.8c-1-.3-1-1 .2-1.4l17.4-6.7c.8-.3 1.5.2 1.2.9z"/></svg></a>
+  <a href="https://github.com/0x0rashed" target="_blank" rel="noopener" class="pink" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 1.3.4.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></a>
+</nav>
+
+<script>
+const clock=document.getElementById('clock');
+function tick(){clock.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+tick();setInterval(tick,30000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 120px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
