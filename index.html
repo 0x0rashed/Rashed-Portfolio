@@ -105,9 +105,10 @@ h2 span{color:var(--acc)}
 .orbit-center .logo-glass-center img{width:128px;height:128px}
 .orbit-center b{font-size:38px;font-weight:850;letter-spacing:-.03em;line-height:1.05}
 .orbit-center small{font-weight:700;color:var(--muted)}
-.planet{position:absolute;z-index:2;width:176px;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;font:inherit;color:inherit;cursor:pointer;padding:0}
-.p-utexo{left:calc(50% - var(--orbit-a));top:50%}
-.p-retium{left:calc(50% + var(--orbit-a));top:50%}
+.planet{position:absolute;z-index:2;width:176px;transform:translate(-50%,-66px);display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;font:inherit;color:inherit;cursor:pointer;padding:0}
+/* 45 degree positions on the ellipse, static: cos/sin 45deg = .7071, logo centre on the ring */
+.p-utexo{left:calc(50% - var(--orbit-a)*.7071);top:calc(50% - var(--orbit-b)*.7071)}
+.p-retium{left:calc(50% + var(--orbit-a)*.7071);top:calc(50% - var(--orbit-b)*.7071)}
 .planet b,.planet .role{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:2px 12px;border-radius:99px;box-shadow:0 8px 20px rgba(20,70,50,.10);line-height:1.35}
 .planet b{font-size:22px;font-weight:800;letter-spacing:-.02em}
 .planet .role{color:var(--acc);font-weight:800;font-size:13px;padding:1px 10px}
@@ -126,7 +127,7 @@ h2 span{color:var(--acc)}
  .ring{width:calc(var(--orbit-r)*2);height:calc(var(--orbit-r)*2)}
  .ring2{width:calc(var(--orbit-r)*1.44);height:calc(var(--orbit-r)*1.44)}
  .orbit-halo{width:190px;height:190px}
- .planet{width:92px;gap:6px}
+ .planet{width:92px;gap:6px;transform:translate(-50%,-34px)}
  .planet .logo-glass{width:68px;height:68px}
  .planet .logo-glass img{width:58px;height:58px}
  .planet b{font-size:13.5px;padding:2px 9px}
