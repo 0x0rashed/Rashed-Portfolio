@@ -78,8 +78,20 @@ h2 span{color:var(--acc)}
 .tile:hover{transform:translateY(-5px)}
 .tile.wide{grid-column:span 2}.tile.big{grid-column:span 2;background:var(--ink);color:var(--cream)}
 .tile.mint{background:#d9f2e4}.tile.peach{background:#ffe7cf}.tile.cream-t{background:#fff}
-.tile .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.25));box-shadow:inset 2px 2px 2px -2px #fff,0 10px 20px rgba(20,70,50,.14);font-size:23px}
-.tile.big .ic{background:var(--acc);color:#fff}
+/* dock-style app icons: squircle, solid colour, glossy top, white glyph */
+.tile .ic{width:56px;height:56px;border-radius:17px;display:grid;place-items:center;color:#fff;position:relative;overflow:hidden;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -10px 18px rgba(0,0,0,.14),0 12px 22px rgba(20,70,50,.20)}
+.tile .ic::after{content:"";position:absolute;left:4px;right:4px;top:3px;height:46%;border-radius:13px 13px 18px 18px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0));pointer-events:none}
+.tile .ic svg{width:29px;height:29px;position:relative;z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.ic-research{background:linear-gradient(160deg,#12a37a,#046c4e)}
+.ic-community{background:linear-gradient(160deg,#0e9f8a,#06705f)}
+.ic-content{background:linear-gradient(160deg,#f59a3c,#e96f1e)}
+.ic-collabs{background:linear-gradient(160deg,#2b2118,#17120e)}
+.ic-bitcoin{background:linear-gradient(160deg,#f7a928,#ef7d12)}
+.tile .ic .rgb{position:absolute;right:6px;bottom:6px;z-index:2;display:flex}
+.tile .ic .rgb i{width:8px;height:8px;border-radius:50%;border:1.5px solid #fff;margin-left:-3px}
+.tile .ic .rgb i:nth-child(1){background:#e1062c;margin-left:0}
+.tile .ic .rgb i:nth-child(2){background:#16a34a}
+.tile .ic .rgb i:nth-child(3){background:#2563eb}
 .tile h3{font-size:23px;letter-spacing:-.01em}
 .tile p{color:var(--muted);font-weight:600;font-size:14.5px;margin-top:5px}
 .tile.big p{color:#b9cdc2}
@@ -287,11 +299,11 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(6,122,91,.45);outlin
  <section id="work">
   <div class="sec-head"><h2>What I <span>do</span></h2><p>Simple. Useful. In public.</p></div>
   <div class="bento">
-   <div class="tile big"><div class="ic">⌕</div><div><h3>Research</h3><p>Deep dives on Web3 projects, chains and new tech. Facts first, hype last.</p></div></div>
-   <div class="tile mint"><div class="ic">◎</div><div><h3>Community</h3><p>Regional mod and helper. Answers, guides, calm support.</p></div></div>
-   <div class="tile peach"><div class="ic">✎</div><div><h3>Content</h3><p>Threads and posts that explain hard things simply.</p></div></div>
-   <div class="tile cream-t wide"><div class="ic">♥</div><div><h3>Collabs</h3><p>Open to good projects and good people.</p></div></div>
-   <div class="tile mint wide"><div class="ic">⬢</div><div><h3>Bitcoin + RGB</h3><p>Following Bitcoin-native assets and RGB closely.</p></div></div>
+   <div class="tile big"><div class="ic ic-research"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M8 12.5v-3M10.8 12.5V8M13.5 12.5V9.8"/></svg></div><div><h3>Research</h3><p>Deep dives on Web3 projects, chains and new tech. Facts first, hype last.</p></div></div>
+   <div class="tile mint"><div class="ic ic-community"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.2 19.2c.7-3 2.9-4.5 5.8-4.5s5.1 1.5 5.8 4.5"/><circle cx="17.2" cy="9.2" r="2.6"/><path d="M16.4 14.9c2.3.2 3.8 1.6 4.4 4"/></svg></div><div><h3>Community</h3><p>Regional mod and helper. Answers, guides, calm support.</p></div></div>
+   <div class="tile peach"><div class="ic ic-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8L19 8v12.5H6z"/><path d="M14 3.5V8h5"/><path d="M9 12h6M9 15.5h4"/></svg></div><div><h3>Content</h3><p>Threads and posts that explain hard things simply.</p></div></div>
+   <div class="tile cream-t wide"><div class="ic ic-collabs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.6 7.6 10.6 15M15.4 7.6 13.4 15M9 6h6"/></svg></div><div><h3>Collabs</h3><p>Open to good projects and good people.</p></div></div>
+   <div class="tile mint wide"><div class="ic ic-bitcoin"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="11" y="17.5" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor" font-family="Arial,sans-serif">₿</text></svg><span class="rgb"><i></i><i></i><i></i></span></div><div><h3>Bitcoin + RGB</h3><p>Following Bitcoin-native assets and RGB closely.</p></div></div>
   </div>
  </section>
 
