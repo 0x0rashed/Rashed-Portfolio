@@ -100,15 +100,15 @@ h2 span{color:var(--acc)}
 .logo-glass img,.logo-glass-center img{border-radius:50%;object-fit:cover;aspect-ratio:1/1;display:block;box-shadow:0 12px 28px rgba(20,50,35,.20),0 0 0 1px rgba(255,255,255,.8)}
 .planet .logo-glass{width:132px;height:132px}
 .planet .logo-glass img{width:114px;height:114px}
-.orbit-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;z-index:2}
+.orbit-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-73px);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;z-index:2}
 .orbit-center .logo-glass-center{width:146px;height:146px}
 .orbit-center .logo-glass-center img{width:128px;height:128px}
 .orbit-center b{font-size:38px;font-weight:850;letter-spacing:-.03em;line-height:1.05}
 .orbit-center small{font-weight:700;color:var(--muted)}
 .planet{position:absolute;z-index:2;width:176px;transform:translate(-50%,-66px);display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;font:inherit;color:inherit;cursor:pointer;padding:0}
-/* 45 degree positions on the ellipse, static: cos/sin 45deg = .7071, logo centre on the ring */
-.p-utexo{left:calc(50% - var(--orbit-a)*.7071);top:calc(50% - var(--orbit-b)*.7071)}
-.p-retium{left:calc(50% + var(--orbit-a)*.7071);top:calc(50% - var(--orbit-b)*.7071)}
+/* 180 degrees apart: left and right on the same centre line, static, logo centres on the ring */
+.p-utexo{left:calc(50% - var(--orbit-a));top:50%}
+.p-retium{left:calc(50% + var(--orbit-a));top:50%}
 .planet b,.planet .role{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:2px 12px;border-radius:99px;box-shadow:0 8px 20px rgba(20,70,50,.10);line-height:1.35}
 .planet b{font-size:22px;font-weight:800;letter-spacing:-.02em}
 .planet .role{color:var(--acc);font-weight:800;font-size:13px;padding:1px 10px}
@@ -134,6 +134,7 @@ h2 span{color:var(--acc)}
  .planet .role{display:none}
  .orbit-center .logo-glass-center{width:76px;height:76px}
  .orbit-center .logo-glass-center img{width:65px;height:65px}
+ .orbit-center{transform:translate(-50%,-38px)}
  .orbit-center b{font-size:22px}
  .orbit-center small{font-size:11.5px}
  .orbit-sec .sec-head{align-items:center}
